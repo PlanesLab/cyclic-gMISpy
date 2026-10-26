@@ -278,8 +278,10 @@ def boolean_Knockout(target: str, interventionVal: int, rules: dict):
     Create a new set of rules with the target gene knocked out.
     """
     newRules = deepcopy(rules)
-    newRules.pop(target, None)  # Use pop with default to avoid KeyError
-    
+    # Keep the target as a constant node: without a rule mpbn drops it from the network
+    # and ignores reachable_from, so the target would stay free
+    newRules[target] = interventionVal
+
     # Creating a boolean network
     network = mpbn.MPBooleanNetwork(newRules)
     # Setting the target intervention value
