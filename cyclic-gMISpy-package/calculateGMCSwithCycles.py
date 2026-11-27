@@ -830,6 +830,7 @@ def checkRegulatoryNetwork(regulatoryDict):
             else:
                 identifier = f'M_I_{str(uuid.uuid4())}'.replace('-', '')
                
+            referenceDict[identifier] = target
             regulatoryDict['target_ENSEMBL'][i] = identifier
         
     return regulatoryDict, referenceDict
